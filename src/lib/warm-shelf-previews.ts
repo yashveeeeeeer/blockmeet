@@ -13,7 +13,7 @@ const idle: Defer = (task) => {
 // time. Reuse the actual DOM images so decoding is not repeated in a second
 // Image object, and retain them when they leave the viewport.
 export function warmShelfPreviews(images: HTMLImageElement[], defer: Defer = idle) {
-  // Bound background traffic if the sheet grows; subsequent rows still use
+  // Bound background traffic if the collection grows; subsequent rows still use
   // native lazy loading. This covers the entire current 42-reading library.
   const queue = images.filter(image => image.loading === "lazy" && !image.complete).slice(0, 64);
   const pending = new Map<HTMLImageElement, () => void>();

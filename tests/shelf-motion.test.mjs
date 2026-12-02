@@ -35,7 +35,7 @@ test("focused covers stay horizontally centered on desktop and mobile", () => {
   }
 });
 
-test("every other book leaves the viewport in sheet order, including end selections", () => {
+test("every other book leaves the viewport in collection order, including end selections", () => {
   const home = { left: 100, top: 200, width: 900, height: 142 };
   for (const selected of [0, 20, 41]) {
     for (let index = 0; index < 42; index++) {

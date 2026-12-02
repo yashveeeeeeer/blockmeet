@@ -1,0 +1,296 @@
+[
+  {
+    "id": "33ubju",
+    "title": "The Grug Brained Developer",
+    "author": "",
+    "type": "Essays",
+    "url": "https://grugbrain.dev/"
+  },
+  {
+    "id": "17huobq",
+    "title": "Choose Boring Technology",
+    "author": "Dan McKinley",
+    "type": "Essays",
+    "url": "https://mcfunley.com/choose-boring-technology"
+  },
+  {
+    "id": "jadru2",
+    "title": "The Web’s Grain",
+    "author": "Frank Chimero",
+    "type": "Essays",
+    "url": "https://frankchimero.com/blog/2015/the-webs-grain/"
+  },
+  {
+    "id": "oucimv",
+    "title": "What Screens Want",
+    "author": "Frank Chimero",
+    "type": "Essays",
+    "url": "https://frankchimero.com/blog/2013/what-screens-want/"
+  },
+  {
+    "id": "3z1iul",
+    "title": "Up and Down the Ladder of Abstraction",
+    "author": "Bret Victor",
+    "type": "Essays",
+    "url": "https://worrydream.com/LadderOfAbstraction/"
+  },
+  {
+    "id": "md9ne",
+    "title": "Leverage Points: Places to Intervene in a System",
+    "author": "Donella Meadows",
+    "type": "Essays",
+    "url": "https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/"
+  },
+  {
+    "id": "130qiei",
+    "title": "Pace Layering: How Complex Systems Learn and Keep Learning",
+    "author": "Stewart Brand",
+    "type": "Essays",
+    "url": "https://longnow.org/ideas/pace-layers/"
+  },
+  {
+    "id": "1vbqgev",
+    "title": "How Complex Systems Fail",
+    "author": "Richard I. Cook",
+    "type": "Essays",
+    "url": "https://how.complexsystems.fail/"
+  },
+  {
+    "id": "1ecjx5f",
+    "title": "Programming as Theory Building",
+    "author": "Peter Naur",
+    "type": "Essays",
+    "url": "https://pages.cs.wisc.edu/~remzi/Naur.pdf"
+  },
+  {
+    "id": "go898z",
+    "title": "The Shape of Design",
+    "author": "Frank Chimero",
+    "type": "Books",
+    "url": "https://shapeofdesignbook.com/download/"
+  },
+  {
+    "id": "mbd80x",
+    "title": "Who Could Write Protocol Fiction for Speculative Infrastructure?",
+    "author": "Matt Webb",
+    "type": "Essays",
+    "url": "https://interconnected.org/home/2022/08/11/casi"
+  },
+  {
+    "id": "4gn0bi",
+    "title": "The Hard Work of Imagining",
+    "author": "Matt Webb",
+    "type": "Essays",
+    "url": "https://interconnected.org/home/2020/12/11/thingscon"
+  },
+  {
+    "id": "15gb4zq",
+    "title": "Context Plumbing",
+    "author": "Matt Webb",
+    "type": "Essays",
+    "url": "https://www.interconnected.org/home/2025/11/28/plumbing"
+  },
+  {
+    "id": "c461wb",
+    "title": "How to Generate Color Palettes for Design Systems",
+    "author": "Matthew Ström",
+    "type": "Essays",
+    "url": "https://mattstromawn.com/writing/generating-color-palettes/"
+  },
+  {
+    "id": "1iseb7v",
+    "title": "Color for Design Systems",
+    "author": "",
+    "type": "Essays",
+    "url": "https://colors.dotui.org/"
+  },
+  {
+    "id": "1wizaco",
+    "title": "Data Organization in Spreadsheets",
+    "author": "Karl W. Broman & Kara H. Woo",
+    "type": "Essays",
+    "url": "https://kbroman.org/Paper_DataOrg/manuscript.html"
+  },
+  {
+    "id": "1apr1nc",
+    "title": "Tidy Data",
+    "author": "Hadley Wickham",
+    "type": "Essays",
+    "url": "https://www.jstatsoft.org/article/view/v059i10"
+  },
+  {
+    "id": "77asry",
+    "title": "Table Schema 2.0",
+    "author": "Data Package Working Group",
+    "type": "Essays",
+    "url": "https://datapackage.org/standard/table-schema/"
+  },
+  {
+    "id": "1kiravb",
+    "title": "Database Design Book",
+    "author": "Alexey Makhotkin",
+    "type": "Books",
+    "url": "https://databasedesignbook.com/"
+  },
+  {
+    "id": "1m32kng",
+    "title": "Temporal Patterns",
+    "author": "Martin Fowler",
+    "type": "Essays",
+    "url": "https://martinfowler.com/eaaDev/timeNarrative.html"
+  },
+  {
+    "id": "1xbrf2c",
+    "title": "Developing Time-Oriented Database Applications in SQL",
+    "author": "Richard T. Snodgrass",
+    "type": "Books",
+    "url": "https://www.cs.arizona.edu/~rts/tdbbook.pdf"
+  },
+  {
+    "id": "l7h8l9",
+    "title": "Data and Reality",
+    "author": "William Kent",
+    "type": "Books",
+    "url": "https://books.google.com/books/about/Data_and_Reality.html?id=fQZKPgAACAAJ"
+  },
+  {
+    "id": "ce0n7c",
+    "title": "SQL Antipatterns, Volume 1",
+    "author": "Bill Karwin",
+    "type": "Books",
+    "url": "https://www.pragprog.com/titles/bksap1/sql-antipatterns-volume-1/"
+  },
+  {
+    "id": "l5njsl",
+    "title": "Database Design for Mere Mortals: 25th Anniversary Edition",
+    "author": "Michael J. Hernandez",
+    "type": "Books",
+    "url": "https://www.pearson.com/en-us/subject-catalog/p/database-design-for-mere-mortals-25th-anniversary-edition/P200000000317"
+  },
+  {
+    "id": "1jpx61q",
+    "title": "The Data Model Resource Book, Volume 1: A Library of Universal Data Models for All Enterprises",
+    "author": "Len Silverston & Graeme Simsion",
+    "type": "Books",
+    "url": "https://books.wiley.com/authors/len-silverston/vol-1-book/"
+  },
+  {
+    "id": "1ovjjhx",
+    "title": "The Data Model Resource Book, Volume 3: Universal Patterns for Data Modeling",
+    "author": "Len Silverston & Paul Agnew",
+    "type": "Books",
+    "url": "https://books.wiley.com/authors/len-silverston/vol-3-book/"
+  },
+  {
+    "id": "8otjk4",
+    "title": "Joe Celko's Trees and Hierarchies in SQL for Smarties, 2nd Edition",
+    "author": "Joe Celko",
+    "type": "Books",
+    "url": "https://www.oreilly.com/library/view/joe-celkos-trees/9780123877338/"
+  },
+  {
+    "id": "1pzy7c1",
+    "title": "PostgreSQL 18 Documentation",
+    "author": "PostgreSQL Global Development Group",
+    "type": "Essays",
+    "url": "https://www.postgresql.org/docs/18/"
+  },
+  {
+    "id": "1pzx908",
+    "title": "Evolutionary Database Design",
+    "author": "Martin Fowler & Pramod Sadalage",
+    "type": "Essays",
+    "url": "https://www.martinfowler.com/articles/evodb.html"
+  },
+  {
+    "id": "11zjjbf",
+    "title": "Use The Index, Luke!",
+    "author": "Markus Winand",
+    "type": "Books",
+    "url": "https://use-the-index-luke.com/"
+  },
+  {
+    "id": "j13onj",
+    "title": "The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling, 3rd Edition",
+    "author": "Ralph Kimball & Margy Ross",
+    "type": "Books",
+    "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/books/data-warehouse-dw-toolkit/"
+  },
+  {
+    "id": "13ocf8r",
+    "title": "Designing Data-Intensive Applications, 2nd Edition",
+    "author": "Martin Kleppmann & Chris Riccomini",
+    "type": "Books",
+    "url": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/"
+  },
+  {
+    "id": "qqswwi",
+    "title": "Data Pipelines Pocket Reference",
+    "author": "James Densmore",
+    "type": "Books",
+    "url": "https://www.oreilly.com/library/view/data-pipelines-pocket/9781492087823/"
+  },
+  {
+    "id": "1mm6gnl",
+    "title": "Fundamentals of Data Engineering",
+    "author": "Joe Reis & Matt Housley",
+    "type": "Books",
+    "url": "https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/"
+  },
+  {
+    "id": "q47yvh",
+    "title": "An Engineer's Guide to Data Contracts - Pt. 1",
+    "author": "Chad Sanderson & Adrian Kreuziger",
+    "type": "Essays",
+    "url": "https://dataproducts.substack.com/p/an-engineers-guide-to-data-contracts"
+  },
+  {
+    "id": "10fezj5",
+    "title": "Data Modeling Essentials, 3rd Edition",
+    "author": "Graeme Simsion & Graham Witt",
+    "type": "Books",
+    "url": "https://shop.elsevier.com/books/data-modeling-essentials/simsion/978-0-12-644551-0"
+  },
+  {
+    "id": "he5gy",
+    "title": "Database Internals",
+    "author": "Alex Petrov",
+    "type": "Books",
+    "url": "https://www.oreilly.com/library/view/database-internals/9781492040330/"
+  },
+  {
+    "id": "9ejeht",
+    "title": "CMU 15-445/645: Intro to Database Systems (Fall 2025)",
+    "author": "Andy Pavlo",
+    "type": "Essays",
+    "url": "https://15445.courses.cs.cmu.edu/fall2025/"
+  },
+  {
+    "id": "13cp66o",
+    "title": "Bitemporal History",
+    "author": "Martin Fowler",
+    "type": "Essays",
+    "url": "https://martinfowler.com/articles/bitemporal-history.html"
+  },
+  {
+    "id": "16jxmox",
+    "title": "Ubiquitous Language",
+    "author": "Martin Fowler",
+    "type": "Essays",
+    "url": "https://martinfowler.com/bliki/UbiquitousLanguage.html"
+  },
+  {
+    "id": "8pf2zn",
+    "title": "Bounded Context",
+    "author": "Martin Fowler",
+    "type": "Essays",
+    "url": "https://martinfowler.com/bliki/BoundedContext.html"
+  },
+  {
+    "id": "1pitr15",
+    "title": "Using Data Model Patterns for Rapid Applications Development",
+    "author": "David C. Hay",
+    "type": "Essays",
+    "url": "https://essentialstrategies.com/documents/patterns.pdf"
+  }
+]

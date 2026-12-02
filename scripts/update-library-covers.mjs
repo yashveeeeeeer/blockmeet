@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { LIBRARY_CSV, mergeReadings, readingsFromCSV, safeURL } from "../src/lib/library.ts";
+import { safeURL } from "../src/lib/library.ts";
 
 const root = new URL("../public/library/", import.meta.url);
 await mkdir(new URL("covers/", root), { recursive: true });
@@ -20,16 +20,7 @@ async function request(url) {
   return response;
 }
 
-let csv;
-try {
-  csv = await (await request(LIBRARY_CSV)).text();
-  readingsFromCSV(csv); // Validate before replacing the last good snapshot.
-} catch (error) {
-  console.warn(`Sheet unavailable (${error.message}); keeping the saved library.`);
-  csv = await readFile(new URL("readings.csv", root), "utf8");
-}
-const additions = readingsFromCSV(await readFile(new URL("additions.csv", root), "utf8"));
-const readings = mergeReadings(readingsFromCSV(csv), additions);
+const readings = JSON.parse(await readFile(new URL("../src/data/readings.json", import.meta.url), "utf8"));
 const decode = value => value.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 function metadataImages(html, base) {
   const candidates = [];
@@ -139,5 +130,4 @@ await Promise.all(Array.from({ length: 3 }, async () => {
 }));
 const activeCatalog = Object.fromEntries(readings.map(reading => [reading.id, catalog[reading.id]]));
 await writeFile(new URL("covers.json", root), JSON.stringify(activeCatalog, null, 2) + "\n");
-await writeFile(new URL("readings.csv", root), csv);
 console.log(`Saved ${readings.length} readings; ${readings.filter(reading => activeCatalog[reading.id]?.images.length).length} illustrated covers.`);
