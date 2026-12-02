@@ -1,83 +1,55 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { parseCSV, readingsFromCSV, filterReadings, mergeReadings, safeURL, fetchReadings } from "../src/lib/library.ts";
+import { filterReadings, safeURL, readingID } from "../src/lib/library.ts";
 
-test("Google Sheets CSV preserves quoted commas, multiline notes, BOM and escaped quotes", () => {
-  assert.deepEqual(parseCSV('\uFEFFTitle,Notes\r\n"SQL, Volume 1","Line one\n""Line two"""\r\n'), [
-    ["Title", "Notes"], ["SQL, Volume 1", 'Line one\n"Line two"'],
-  ]);
-  assert.throws(() => parseCSV('Title\n"unfinished'));
-});
+const readings = JSON.parse(await readFile(new URL("../src/data/readings.json", import.meta.url), "utf8"));
 
-test("new rows and categories are supported without dates, statuses or unsafe links", () => {
-  const csv = 'Added,Status,Title,Type,Author,Link\n2026-09-29,Done,First,Book,A,https://example.org\n,,Second,Web page,B,javascript:alert(1)\n,,Third,Course,C,\n,,,,,\n';
-  const readings = readingsFromCSV(csv);
-  assert.equal(readings.length, 3);
-  assert.deepEqual(readings.map(row => row.type), ["Books", "Web pages", "Courses"]);
-  assert.equal(readings[1].url, "");
-  assert.equal("date" in readings[0], false);
-  assert.equal("status" in readings[0], false);
-  assert.equal(filterReadings(readings, "Books", "first a").length, 1);
-  assert.equal(filterReadings(readings, "All", "not on shelf").length, 0);
-  assert.equal(safeURL("data:text/html,<script>"), "");
-  assert.throws(() => readingsFromCSV("<html>Sign in</html>"));
-});
-
-test("duplicate rows keep one card; same titles by different authors stay distinct", () => {
-  const rows = readingsFromCSV("Title,Author\nBook,A\nBook,A\nBook,B\n");
-  assert.equal(rows.length, 2);
-  assert.notEqual(rows[0].id, rows[1].id);
-});
-
-test("live updates add new rows and reject failures before replacing the saved collection", async () => {
-  const signal = new AbortController().signal;
-  const current = readingsFromCSV("Title,Type\nExisting,Book");
-  let displayed = current;
-  for (const fetcher of [
-    async () => new Response("Unavailable", { status: 503 }),
-    async () => new Response("<html>Sign in</html>"),
-    async () => { throw new TypeError("Network error"); },
-  ]) {
-    await assert.rejects(async () => { displayed = (await fetchReadings(signal, fetcher)).readings; });
-    assert.equal(displayed, current);
+test("the catalogue contains only public reading fields and stable unique IDs", () => {
+  assert.ok(readings.length > 0);
+  const ids = new Set();
+  for (const reading of readings) {
+    assert.deepEqual(Object.keys(reading).sort(), ["author", "id", "title", "type", "url"]);
+    for (const value of Object.values(reading)) assert.equal(typeof value, "string");
+    assert.ok(reading.title.trim());
+    assert.ok(reading.type.trim());
+    assert.equal(reading.id, readingID(reading.title, reading.author));
+    assert.equal(ids.has(reading.id), false, `Duplicate reading: ${reading.title}`);
+    ids.add(reading.id);
+    assert.equal(reading.url, safeURL(reading.url));
+    assert.doesNotMatch(reading.url, /docs\.google\.com\/spreadsheets/);
   }
-  const updated = await fetchReadings(signal, async (_url, options) => {
-    assert.equal(options.signal, signal);
-    assert.equal(options.cache, "no-store");
-    return new Response("Title,Type\nExisting,Book\nNew reading,Web page");
-  });
-  assert.equal(updated.readings.length, 2);
-  assert.equal(updated.readings[1].type, "Web pages");
-  const empty = await fetchReadings(signal, async () => new Response("Title,Type\n"));
-  assert.equal(empty.readings.length, 0);
 });
 
-test("saved reading list is complete and cover assets exist", async () => {
+test("category filtering preserves catalogue order and safe URLs reject active content", () => {
+  const expected = readings.filter(reading => reading.type === "Books");
+  assert.deepEqual(filterReadings(readings, "Books", ""), expected);
+  assert.deepEqual(filterReadings(readings, "All", ""), readings);
+  assert.deepEqual(filterReadings(readings, "All", "not on shelf"), []);
+  assert.equal(filterReadings(readings, "All", "Choose Boring Technology")[0].author, "Dan McKinley");
+  for (const url of ["javascript:alert(1)", "data:text/html,<script>", "https://user:password@example.org"]) assert.equal(safeURL(url), "");
+});
+
+test("every catalogue entry retains its cover assets and matching shelf preview", async () => {
   const root = new URL("../public/library/", import.meta.url);
-  const readings = mergeReadings(
-    readingsFromCSV(await readFile(new URL("readings.csv", root), "utf8")),
-    readingsFromCSV(await readFile(new URL("additions.csv", root), "utf8")),
-  );
-  assert.ok(Array.isArray(readings));
   const catalog = JSON.parse(await readFile(new URL("covers.json", root), "utf8"));
+  const previews = JSON.parse(await readFile(new URL("shelf-previews.json", root), "utf8"));
   for (const reading of readings) {
     const cover = catalog[reading.id];
     assert.ok(cover, `Missing catalog record for ${reading.title}`);
     if (reading.type === "Books" && !cover.images.length) assert.ok(cover.attempts.length >= 2, reading.title);
     for (const image of cover.images) assert.ok((await readFile(new URL(image, root))).length > 1500);
+    if (previews[reading.id]) assert.equal(previews[reading.id].fingerprint, JSON.stringify([reading.title, reading.author, reading.type, cover.images[0] || ""]));
   }
 });
 
-test("repository additions survive sheet refreshes and yield to matching sheet rows", async () => {
-  const additions = readingsFromCSV("Title,Type,Author,Link\nAdded essay,Essay,A,https://example.org/essay\nAnother essay,Essay,B,https://example.org/another");
-  const initial = readingsFromCSV("Title,Type\nExisting,Book");
-  assert.deepEqual(mergeReadings(initial, additions).map(row => row.title), ["Existing", "Added essay", "Another essay"]);
-  assert.deepEqual(mergeReadings([], additions), additions);
-  const { readings } = await fetchReadings(new AbortController().signal, async () => new Response(
-    "Title,Type,Author,Link\nRenamed essay,Essay,Updated author,https://example.org/essay\nExisting,Book,,\nAnother essay,Essay,B,https://example.org/updated-link",
-  ));
-  const merged = mergeReadings(readings, additions);
-  assert.deepEqual(merged, readings);
-  assert.deepEqual(filterReadings(merged, "Essays", "").map(row => row.title), ["Renamed essay", "Another essay"]);
+test("raw CSV exports are not shipped and the library has no remote sheet source", async () => {
+  for (const name of ["readings.csv", "additions.csv"]) {
+    await assert.rejects(readFile(new URL(`../public/library/${name}`, import.meta.url)), { code: "ENOENT" });
+  }
+  for (const file of ["src/lib/library.ts", "src/pages/LibraryPage.tsx", "scripts/update-library-covers.mjs", "README.md"]) {
+    const source = await readFile(new URL(`../${file}`, import.meta.url), "utf8");
+    assert.doesNotMatch(source, /docs\.google\.com\/spreadsheets/);
+    assert.doesNotMatch(source, /fetchReadings|LIBRARY_CSV|LIBRARY_SHEET/);
+  }
 });

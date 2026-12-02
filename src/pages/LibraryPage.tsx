@@ -1,35 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import savedCSV from "../../public/library/readings.csv?raw";
-import additionsCSV from "../../public/library/additions.csv?raw";
+import readingsData from "../data/readings.json";
 import savedCovers from "../../public/library/covers.json?raw";
-import {
-  fetchReadings,
-  filterReadings,
-  mergeReadings,
-  readingsFromCSV,
-  type CoverCatalog,
-} from "../lib/library";
+import { filterReadings, type CoverCatalog, type Reading } from "../lib/library";
 import BookShelf from "../components/library/BookShelf";
 import "./library.css";
 
 const covers: CoverCatalog = JSON.parse(savedCovers);
-const additions = readingsFromCSV(additionsCSV);
-const snapshot = mergeReadings(readingsFromCSV(savedCSV), additions);
-const CACHE_KEY = "blockmeet-library-csv-v1";
-function initialReadings() {
-  try {
-    const cached = localStorage.getItem(CACHE_KEY);
-    return cached
-      ? mergeReadings(readingsFromCSV(cached), additions)
-      : snapshot;
-  } catch {
-    return snapshot;
-  }
-}
+const readings: Reading[] = readingsData;
 
 export default function LibraryPage() {
-  const [readings, setReadings] = useState(initialReadings);
   const [category, setCategory] = useState("All");
   const [day, setDay] = useState(false);
   const [crt, setCrt] = useState(false);
@@ -42,35 +22,9 @@ export default function LibraryPage() {
     };
   }, []);
   useEffect(() => {
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 10000);
-    let active = true;
-    async function refresh() {
-      try {
-        const { csv, readings: latest } = await fetchReadings(
-          controller.signal,
-        );
-        if (!active) return;
-        const merged = mergeReadings(latest, additions);
-        // An unchanged sheet must not tear down and rebuild the entire GPU scene.
-        setReadings((current) => JSON.stringify(current) === JSON.stringify(merged) ? current : merged);
-        try {
-          localStorage.setItem(CACHE_KEY, csv);
-        } catch {
-          /* storage may be disabled */
-        }
-      } catch {
-        /* Keep the saved collection when the sheet is unavailable. */
-      } finally {
-        window.clearTimeout(timeout);
-      }
-    }
-    void refresh();
-    return () => {
-      active = false;
-      controller.abort();
-      window.clearTimeout(timeout);
-    };
+    // Discard the raw CSV left by older versions; the catalogue is now bundled.
+    try { localStorage.removeItem("blockmeet-library-csv-v1"); }
+    catch { /* Storage may be disabled. */ }
   }, []);
   const categories = useMemo(
     () => ["All", ...new Set(readings.map((reading) => reading.type))],

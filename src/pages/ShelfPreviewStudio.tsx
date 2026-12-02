@@ -1,16 +1,15 @@
 // Development-only asset studio: the mobile shelf reuses these exact 3D renders.
 import { useState } from "react";
 import * as THREE from "three";
-import csv from "../../public/library/readings.csv?raw";
-import additions from "../../public/library/additions.csv?raw";
+import readingsData from "../data/readings.json";
 import coverJSON from "../../public/library/covers.json?raw";
-import { mergeReadings, readingsFromCSV, type CoverCatalog } from "../lib/library";
+import { type Reading, type CoverCatalog } from "../lib/library";
 import { shelfFingerprint } from "../lib/shelf-preview";
 import { disposeBook, foilStudio, makeBook } from "../components/library/book-scene";
 import { reliefGeometry } from "../components/library/book-relief";
 import { buildRelief, type ReliefPaint } from "../components/library/relief-data";
 
-const readings = mergeReadings(readingsFromCSV(csv), readingsFromCSV(additions));
+const readings: Reading[] = readingsData;
 const covers: CoverCatalog = JSON.parse(coverJSON);
 
 function paintRelief(paint: ReliefPaint) {

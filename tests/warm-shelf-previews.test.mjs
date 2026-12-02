@@ -36,7 +36,7 @@ test('background previews load two at a time without blocking first-screen image
   stop();
 });
 
-test('cleanup cancels pending work and a large sheet has a finite warming budget', () => {
+test('cleanup cancels pending work and a large collection has a finite warming budget', () => {
   const images = Array.from({ length: 80 }, () => new ImageStub());
   const tasks = idleQueue();
   const stop = warmShelfPreviews(images, tasks.defer);
